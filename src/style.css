@@ -14,7 +14,7 @@
   --ok: #2d7a46;
   --sans: "Geist", system-ui, -apple-system, "Segoe UI", sans-serif;
   --mono: "Geist Mono", ui-monospace, Menlo, monospace;
-  --section-gap: clamp(56px, 8vw, 96px);
+  --section-gap: clamp(32px, 4vw, 48px);
   --shadow: 6px 6px 0 var(--accent);
 }
 
@@ -392,6 +392,212 @@ h1 {
   height: 44px;
 }
 
+/* clickable cards: the card's own link stretches over the whole card */
+.card-link {
+  position: relative;
+  transition:
+    transform 0.16s ease,
+    box-shadow 0.16s ease,
+    border-color 0.16s ease;
+}
+
+.stretched::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+}
+
+.stretched:focus-visible {
+  outline: none;
+}
+
+.card-link:has(.stretched:focus-visible) {
+  outline: 2px solid var(--accent);
+  outline-offset: 4px;
+}
+
+.card-link:hover,
+.card-link:has(.stretched:focus-visible) {
+  border-color: var(--ink);
+  box-shadow: 4px 4px 0 var(--accent);
+  transform: translate(-2px, -2px);
+}
+
+.project-featured.card-link:hover,
+.job-featured.card-link:hover,
+.project-featured.card-link:has(.stretched:focus-visible),
+.job-featured.card-link:has(.stretched:focus-visible) {
+  box-shadow: 9px 9px 0 var(--accent);
+  transform: translate(-3px, -3px);
+}
+
+.card-link:hover h3 {
+  color: var(--accent);
+}
+
+.card-link:hover .repo-link {
+  border-color: var(--accent);
+  background: var(--accent);
+  color: var(--on-accent);
+}
+
+.card-link:hover .info-name a {
+  text-decoration-thickness: 2px;
+}
+
+.card-link:active {
+  box-shadow: 1px 1px 0 var(--accent);
+  transform: translate(1px, 1px);
+}
+
+/* featured job: text beside a framed screenshot of the live site */
+.job-featured {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
+  align-items: center;
+  gap: 28px;
+  padding: 24px;
+  border-color: var(--ink);
+  box-shadow: var(--shadow);
+}
+
+.job-featured:not(:has(.browser)) {
+  display: flex;
+}
+
+.job-body {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  height: 100%;
+}
+
+.job-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  align-self: flex-start;
+}
+
+.job-badge .status-dot {
+  margin-left: 2px;
+}
+
+.job-featured h3 {
+  font-size: 22px;
+  letter-spacing: -0.02em;
+}
+
+.job-featured p {
+  font-size: 15px;
+}
+
+.visit {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--accent);
+  font-family: var(--mono);
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.visit-arrow {
+  display: inline-block;
+  transition: transform 0.16s ease;
+}
+
+.card-link:hover .visit-arrow {
+  transform: translate(3px, -3px);
+}
+
+.browser {
+  margin: 0;
+  overflow: hidden;
+  border: 1px solid var(--ink);
+  background: var(--card);
+}
+
+.browser-bar {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 7px 10px;
+  border-bottom: 1px solid var(--ink);
+  background: var(--tile);
+}
+
+.browser-dots {
+  display: inline-flex;
+  gap: 5px;
+}
+
+.browser-dots i {
+  width: 8px;
+  height: 8px;
+  border: 1px solid var(--ink);
+  border-radius: 50%;
+  background: var(--card);
+}
+
+.browser-url {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  padding: 2px 8px;
+  border: 1px solid var(--line);
+  background: var(--card);
+  color: var(--muted);
+  font-family: var(--mono);
+  font-size: 11px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.browser-view {
+  overflow: hidden;
+  aspect-ratio: 16 / 10;
+}
+
+.browser-view img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: top left;
+  transition: transform 0.4s ease;
+  transform-origin: top left;
+}
+
+.card-link:hover .browser-view img {
+  transform: scale(1.03);
+}
+
+@media (max-width: 760px) {
+  .job-featured {
+    grid-template-columns: 1fr;
+    gap: 20px;
+    padding: 20px;
+  }
+
+  .job-featured .browser {
+    order: -1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .card-link,
+  .card-link:hover,
+  .card-link:active,
+  .visit-arrow,
+  .browser-view img {
+    transition: none;
+    transform: none !important;
+  }
+}
+
 /* stack */
 .skill-groups {
   display: flex;
@@ -456,11 +662,35 @@ h1 {
   font-size: 12px;
 }
 
-.paper-status {
+.paper-foot {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 12px;
   margin-top: auto;
+}
+
+.paper-status {
   color: var(--muted);
   font-family: var(--mono);
   font-size: 12px;
+}
+
+.paper-read {
+  margin-left: auto;
+  color: var(--muted);
+  font-family: var(--mono);
+  font-size: 12px;
+  transition: color 0.16s ease;
+}
+
+.card-link:hover .paper-read {
+  color: var(--accent);
+}
+
+.paper h3 a {
+  color: inherit;
+  text-decoration: none;
 }
 
 .paper h3 {
@@ -552,6 +782,10 @@ h1 {
   font-family: var(--mono);
   font-size: 13px;
   font-weight: 400;
+}
+
+.job {
+  grid-column: 1 / -1;
 }
 
 .job p {
@@ -659,7 +893,7 @@ footer {
   justify-content: space-between;
   align-items: center;
   gap: 8px;
-  margin-top: -40px;
+  margin-top: calc(var(--section-gap) * -0.5);
   color: var(--muted);
   font-family: var(--mono);
   font-size: 12px;

@@ -11,7 +11,10 @@
       { "label": "next.js", "icon": "nextjs" },
       { "label": "azure", "icon": "cloud" },
       { "label": "supabase", "icon": "database" }
-    ]
+    ],
+    "featured": true,
+    "badge": "live",
+    "image": "img/ancholikword.webp"
   },
   {
     "dates": "aug 2026 – oct 2026",
@@ -20,6 +23,8 @@
     "link": "https://nexlio.cc",
     "text": "Built the company website and made motion graphics with Claude Code. Also edited video and produced AI-generated adverts for their clients.",
     "tech": [
+      { "label": "typescript", "icon": "typescript" },
+      { "label": "next.js", "icon": "nextjs" },
       { "label": "claude code", "icon": "sparkle" },
       "motion graphics",
       "video editing"

@@ -17,7 +17,8 @@ You never need to touch the HTML.
 | Projects | `content/projects.json` |
 | Stack | `content/skills.json` |
 | Papers | `content/publications.json` |
-| Awards and certificates | `content/honors.json` |
+| Awards | `content/honors.json` |
+| Certifications | `content/certifications.json` |
 | Education and volunteering | `content/education.json` |
 | Photo | Replace `public/img/photo.png` |
 

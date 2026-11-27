@@ -42,7 +42,11 @@ function resolve(url) {
 createServer((request, response) => {
   const file = resolve(request.url);
   if (file && existsSync(file)) {
-    response.writeHead(200, { "Content-Type": types[extname(file)] ?? "application/octet-stream" });
+    // no-store: a plain refresh always shows the latest build, never a cached stylesheet.
+    response.writeHead(200, {
+      "Content-Type": types[extname(file)] ?? "application/octet-stream",
+      "Cache-Control": "no-store",
+    });
     response.end(readFileSync(file));
     return;
   }

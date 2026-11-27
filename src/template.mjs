@@ -7,9 +7,13 @@ export const esc = (text) =>
     .replaceAll(">", "&gt;")
     .replaceAll('"', "&quot;");
 
-// Escapes text, then turns [label](https://...) into a link.
+// Escapes text, then turns [label](https://...) into a link. Web links open in a new tab.
 const inline = (text) =>
-  esc(text).replace(/\[([^\]]+)\]\(((?:https?:|mailto:)[^)\s]+)\)/g, '<a href="$2">$1</a>');
+  esc(text).replace(/\[([^\]]+)\]\(((?:https?:|mailto:)[^)\s]+)\)/g, (_, label, url) =>
+    url.startsWith("mailto:")
+      ? `<a href="${url}">${label}</a>`
+      : `<a href="${url}" target="_blank" rel="noopener">${label}</a>`
+  );
 
 const pad = (number) => String(number).padStart(2, "0");
 const shortUrl = (url) => url.replace(/^https?:\/\/(www\.)?/, "").replace(/\/$/, "");
@@ -42,12 +46,12 @@ function projectCard(project, index, icon) {
     .join("\n");
   const number = pad(index + 1);
   const repo = project.github
-    ? `<a class="repo-link" href="${esc(project.github)}" aria-label="${esc(project.title)} on GitHub" title="View on GitHub">${icon("github", 18)}</a>`
+    ? `<a class="repo-link stretched" href="${esc(project.github)}" aria-label="${esc(project.title)} on GitHub" title="View on GitHub">${icon("github", 18)}</a>`
     : "";
   const featured = Boolean(project.featured);
 
   return `
-<article class="project${featured ? " project-featured" : ""}">
+<article class="project${featured ? " project-featured" : ""}${project.github ? " card-link" : ""}">
 <div class="project-top">
 <span class="project-icon">${icon(project.icon, featured ? 22 : 20)}</span>
 <span class="label">${number}${featured ? " · featured" : ""} · ${esc(project.kind)}</span>
@@ -65,16 +69,33 @@ function experienceCard(job, icon) {
     .map((tag) => (typeof tag === "string" ? { label: tag } : tag))
     .map((tag) => `<span class="tag">${icon(tag.icon, 13)}${esc(tag.label)}</span>`)
     .join("\n");
-  const org = job.link ? `<a href="${esc(job.link)}">${esc(job.org)}</a>` : esc(job.org);
-  return `
-<article class="info job">
+  const featured = Boolean(job.featured);
+  const org = job.link ? `<a class="stretched" href="${esc(job.link)}">${esc(job.org)}</a>` : esc(job.org);
+  const classes = ["info", "job", featured && "job-featured", job.link && "card-link"].filter(Boolean).join(" ");
+  const badge = featured
+    ? `<span class="label job-badge">featured${job.badge ? ` · <span class="status-dot"></span>${esc(job.badge)}` : ""}</span>`
+    : "";
+  const body = `
 <div class="info-top">
 <span class="info-name"><span class="hash">@ </span>${org}</span>
 <span class="info-dates">${esc(job.dates)}</span>
 </div>
+${badge}
 <h3>${esc(job.role)}${job.team ? ` <span class="job-team">· ${esc(job.team)}</span>` : ""}</h3>
 <p>${esc(job.text)}</p>
 ${tech ? `<div class="tags tags-divided">\n${tech}\n</div>` : ""}
+${featured && job.link ? `<span class="visit" aria-hidden="true">visit ${esc(job.org)} <span class="visit-arrow">↗</span></span>` : ""}`;
+
+  if (!featured || !job.image) return `\n<article class="${classes}">${body}\n</article>`;
+
+  return `
+<article class="${classes}">
+<div class="job-body">${body}
+</div>
+<figure class="browser" aria-hidden="true">
+<div class="browser-bar"><span class="browser-dots"><i></i><i></i><i></i></span><span class="browser-url">${esc(job.org)}</span></div>
+<div class="browser-view"><img src="${esc(job.image)}" alt="" loading="lazy" width="1920" height="1140"></div>
+</figure>
 </article>`;
 }
 
@@ -119,24 +140,31 @@ ${heading("publications", publications.length)}
 ${publications
   .map(
     (paper) => `
-<article class="paper">
+<article class="paper${paper.link ? " card-link" : ""}">
 <div class="paper-top">
 <span class="paper-venue">${icon("paper", 16)}${esc(paper.venue)}</span>
 <span class="paper-date">${esc(paper.date)}</span>
 </div>
-<h3>${titled(paper)}</h3>
-${paper.status ? `<span class="paper-status">${esc(paper.status)}</span>` : ""}
+<h3>${paper.link ? `<a class="stretched" href="${esc(paper.link)}">${esc(paper.title)}</a>` : esc(paper.title)}</h3>
+${
+  paper.status || paper.link
+    ? `<div class="paper-foot">${paper.status ? `<span class="paper-status">${esc(paper.status)}</span>` : ""}${
+        paper.link ? `<span class="paper-read" aria-hidden="true">read <span class="visit-arrow">↗</span></span>` : ""
+      }</div>`
+    : ""
+}
 </article>`
   )
   .join("\n")}
 </div>
 </section>`;
 
-const honorsSection = (honors) => `
-<section id="honors" class="section">
-${heading("honors")}
+// Year + title + detail rows, shared by honors and certifications.
+const listSection = (id, title, entries) => `
+<section id="${id}" class="section">
+${heading(title)}
 <div class="honors">
-${honors
+${entries
   .map(
     (honor) => `
 <div class="honor">
@@ -211,7 +239,7 @@ export const renderNotFound = (site) => `<!doctype html>
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Page not found — ${esc(site.name)}</title>
+<title>Page not found · ${esc(site.name)}</title>
 <meta name="robots" content="noindex">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&amp;family=Geist+Mono:wght@400;500;700&amp;display=swap">
@@ -249,7 +277,7 @@ export const renderSitemap = (site) => `<?xml version="1.0" encoding="UTF-8"?>
 `;
 
 export function renderPage(content, { icons, year }) {
-  const { site, experience, projects, skills, publications, honors, education } = content;
+  const { site, experience, projects, skills, publications, honors, certifications, education } = content;
   const icon = iconRenderer(icons);
   const description = site.bio.replace(/\[([^\]]+)\]\([^)]+\)/g, "$1");
   const imageUrl = site.photo ? new URL(site.photo, site.url).href : null;
@@ -260,6 +288,7 @@ export function renderPage(content, { icons, year }) {
     ["#skills", "stack", skills.length],
     ["#publications", "papers", publications.length],
     ["#honors", "honors", honors.length],
+    ["#certifications", "certs", certifications.length],
     ["#contact", "contact", 1],
   ]
     .filter(([, , size]) => size > 0)
@@ -271,11 +300,11 @@ export function renderPage(content, { icons, year }) {
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>${esc(site.name)} — Portfolio</title>
+<title>${esc(site.name)} · Portfolio</title>
 <meta name="description" content="${esc(description)}">
 <link rel="canonical" href="${esc(site.url)}">
 <meta property="og:type" content="website">
-<meta property="og:title" content="${esc(site.name)} — Portfolio">
+<meta property="og:title" content="${esc(site.name)} · Portfolio">
 <meta property="og:description" content="${esc(description)}">
 <meta property="og:url" content="${esc(site.url)}">
 ${imageUrl ? `<meta property="og:image" content="${esc(imageUrl)}">` : ""}
@@ -302,7 +331,8 @@ ${experience.length ? experienceSection(experience, icon) : ""}
 ${projects.length ? projectsSection(projects, icon) : ""}
 ${skills.length ? skillsSection(skills, icon) : ""}
 ${publications.length ? publicationsSection(publications, icon) : ""}
-${honors.length ? honorsSection(honors) : ""}
+${honors.length ? listSection("honors", "honors", honors) : ""}
+${certifications.length ? listSection("certifications", "certifications", certifications) : ""}
 ${education?.education || education?.volunteering ? educationSection(education) : ""}
 ${contactSection(site, icon)}
 </main>

@@ -42,10 +42,10 @@ function requireFields(entry, fields, where) {
 }
 
 function validate(content, icons) {
-  const { site, experience, projects, skills, publications, honors, education } = content;
+  const { site, experience, projects, skills, publications, honors, certifications, education } = content;
 
   // Everything below assumes these are lists, so check that first.
-  for (const name of ["experience", "projects", "skills", "publications", "honors"]) {
+  for (const name of ["experience", "projects", "skills", "publications", "honors", "certifications"]) {
     if (!Array.isArray(content[name])) problems.push(`content/${name}.json: should be a list starting with [ and ending with ]`);
   }
   if (problems.length > 0) return;
@@ -67,6 +67,9 @@ function validate(content, icons) {
   for (const [i, job] of experience.entries()) {
     const where = `content/experience.json entry ${i + 1}${job?.org ? ` "${job.org}"` : ""}`;
     requireFields(job, ["dates", "role", "org", "text"], where);
+    if (job?.image && !existsSync(join(root, "public", job.image))) {
+      problems.push(`${where}: image not found at public/${job.image}`);
+    }
     for (const tag of job?.tech ?? []) {
       if (typeof tag === "string") continue;
       requireFields(tag, ["label"], `${where} tech`);
@@ -105,6 +108,9 @@ function validate(content, icons) {
   for (const [i, honor] of honors.entries()) {
     requireFields(honor, ["year", "title", "detail"], `content/honors.json entry ${i + 1}`);
   }
+  for (const [i, cert] of certifications.entries()) {
+    requireFields(cert, ["year", "title", "detail"], `content/certifications.json entry ${i + 1}`);
+  }
 
   if (education?.education) requireFields(education.education, ["dates", "title", "place"], 'content/education.json "education"');
   if (education?.volunteering) requireFields(education.volunteering, ["dates", "title", "text"], 'content/education.json "volunteering"');
@@ -120,7 +126,7 @@ function stopIfProblems() {
 }
 
 const content = Object.fromEntries(
-  ["site", "experience", "projects", "skills", "publications", "honors", "education"].map((name) => [name, readJson(name)])
+  ["site", "experience", "projects", "skills", "publications", "honors", "certifications", "education"].map((name) => [name, readJson(name)])
 );
 stopIfProblems();
 
@@ -139,4 +145,4 @@ writeFileSync(join(dist, "favicon.svg"), renderFavicon(content.site));
 writeFileSync(join(dist, "robots.txt"), renderRobots(content.site));
 writeFileSync(join(dist, "sitemap.xml"), renderSitemap(content.site));
 
-console.log(`Built dist/: ${content.experience.length} jobs, ${content.projects.length} projects, ${content.publications.length} publications, ${content.honors.length} honors.`);
+console.log(`Built dist/: ${content.experience.length} jobs, ${content.projects.length} projects, ${content.publications.length} publications, ${content.honors.length} honors, ${content.certifications.length} certifications.`);

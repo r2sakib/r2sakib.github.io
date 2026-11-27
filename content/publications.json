@@ -3,24 +3,28 @@
     "venue": "ICREST 2027 · AIUB",
     "date": "jan 2027",
     "status": "accepted · 1st author",
-    "title": "An Adaptive-Threshold TinyML System for Motor Anomaly Detection and Local Web Monitoring on ESP32"
-  },
-  {
-    "venue": "IEEE Access",
-    "date": "in review",
-    "status": "1st author",
-    "title": "AdaptAlert-RPM: Connectivity-Aware Failover with Tier-Matched Explanations for Remote Patient Monitoring"
-  },
-  {
-    "venue": "IET Computer Vision",
-    "date": "in review",
-    "status": "1st author",
-    "title": "Privacy-Preserving Computer Vision Techniques for Action Recognition and Pose Estimation: A Systematic Literature Review"
+    "title": "An Adaptive-Threshold TinyML System for Motor Anomaly Detection and Local Web Monitoring on ESP32",
+    "link": ""
   },
   {
     "venue": "SSRN",
     "date": "jul 2025",
     "status": "1st author",
-    "title": "The Impact of Traffic Congestion on the Quality of Life Among University Students in Dhaka"
+    "title": "The Impact of Traffic Congestion on the Quality of Life Among University Students in Dhaka",
+    "link": "https://scholar.google.com/citations?view_op=view_citation&hl=en&user=r3b6pvYAAAAJ&citation_for_view=r3b6pvYAAAAJ:u5HHmVD_uO8C"
+  },
+  {
+    "venue": "IEEE Access",
+    "date": "in review",
+    "status": "1st author",
+    "title": "AdaptAlert-RPM: Connectivity-Aware Failover with Tier-Matched Explanations for Remote Patient Monitoring",
+    "link": ""
+  },
+  {
+    "venue": "IET Computer Vision",
+    "date": "in review",
+    "status": "1st author",
+    "title": "Privacy-Preserving Computer Vision Techniques for Action Recognition and Pose Estimation: A Systematic Literature Review",
+    "link": ""
   }
 ]
