@@ -2,11 +2,25 @@
   {
     "venue": "ICREST 2027 · AIUB",
     "date": "jan 2027",
+    "status": "accepted · 1st author",
     "title": "An Adaptive-Threshold TinyML System for Motor Anomaly Detection and Local Web Monitoring on ESP32"
+  },
+  {
+    "venue": "IEEE Access",
+    "date": "in review",
+    "status": "1st author",
+    "title": "AdaptAlert-RPM: Connectivity-Aware Failover with Tier-Matched Explanations for Remote Patient Monitoring"
+  },
+  {
+    "venue": "IET Computer Vision",
+    "date": "in review",
+    "status": "1st author",
+    "title": "Privacy-Preserving Computer Vision Techniques for Action Recognition and Pose Estimation: A Systematic Literature Review"
   },
   {
     "venue": "SSRN",
     "date": "jul 2025",
+    "status": "1st author",
     "title": "The Impact of Traffic Congestion on the Quality of Life Among University Students in Dhaka"
   }
 ]

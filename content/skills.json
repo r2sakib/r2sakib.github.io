@@ -17,9 +17,11 @@
     "group": "frameworks",
     "items": [
       { "name": "React", "icon": "react" },
-      { "name": "React Native", "icon": "react" },
       { "name": "Next.js", "icon": "nextjs" },
-      { "name": "Flask", "icon": "flask" }
+      { "name": "Node.js", "icon": "javascript" },
+      { "name": "ASP.NET", "icon": "csharp" },
+      { "name": "React Native", "icon": "react" },
+      { "name": "OpenGL", "icon": "layers" }
     ]
   },
   {
@@ -27,7 +29,30 @@
     "items": [
       { "name": "MySQL", "icon": "mysql" },
       { "name": "OracleDB", "icon": "oracle" },
-      { "name": "PostgreSQL", "icon": "postgresql" }
+      { "name": "PostgreSQL", "icon": "postgresql" },
+      { "name": "Firestore", "icon": "database" }
+    ]
+  },
+  {
+    "group": "cloud",
+    "items": [
+      { "name": "Azure", "icon": "cloud" },
+      { "name": "Google Cloud", "icon": "cloud" },
+      { "name": "Cloudflare", "icon": "cloud" },
+      { "name": "Vercel", "icon": "cloud" },
+      { "name": "Supabase", "icon": "database" },
+      { "name": "Search Console", "icon": "globe" }
+    ]
+  },
+  {
+    "group": "ai & llm",
+    "items": [
+      { "name": "Claude Code", "icon": "sparkle" },
+      { "name": "Codex", "icon": "sparkle" },
+      { "name": "Ollama", "icon": "sparkle" },
+      { "name": "Google Flow", "icon": "sparkle" },
+      { "name": "ElevenLabs", "icon": "sparkle" },
+      { "name": "Agentic & spec-driven dev", "icon": "layers" }
     ]
   },
   {
@@ -36,8 +61,7 @@
       { "name": "NumPy", "icon": "numpy" },
       { "name": "Pandas", "icon": "pandas" },
       { "name": "Matplotlib", "icon": "line-chart" },
-      { "name": "Excel", "icon": "table" },
-      { "name": "Power BI", "icon": "bar-chart" }
+      { "name": "Excel", "icon": "table" }
     ]
   },
   {
@@ -48,8 +72,17 @@
       { "name": "Docker", "icon": "docker" },
       { "name": "LaTeX", "icon": "latex" },
       { "name": "draw.io", "icon": "drawio" },
+      { "name": "MS Office", "icon": "note" },
       { "name": "Arduino", "icon": "arduino" },
       { "name": "ESP32", "icon": "esp32" }
+    ]
+  },
+  {
+    "group": "engineering",
+    "items": [
+      { "name": "Architecture & design patterns", "icon": "layers" },
+      { "name": "SDLC", "icon": "layers" },
+      { "name": "Software testing", "icon": "layers" }
     ]
   }
 ]

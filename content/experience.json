@@ -1,0 +1,28 @@
+[
+  {
+    "dates": "nov 2026 – now",
+    "role": "Co-creator & lead developer",
+    "org": "ancholikword.com",
+    "link": "https://ancholikword.com",
+    "team": "team of 3",
+    "text": "A live, actively developed site where people add words from their regional Bengali dialect against standard Bengali, browse and vote on others’ entries, and share them as image cards on social media.",
+    "tech": [
+      { "label": "typescript", "icon": "typescript" },
+      { "label": "next.js", "icon": "nextjs" },
+      { "label": "azure", "icon": "cloud" },
+      { "label": "supabase", "icon": "database" }
+    ]
+  },
+  {
+    "dates": "aug 2026 – oct 2026",
+    "role": "Developer & editor",
+    "org": "nexlio.cc",
+    "link": "https://nexlio.cc",
+    "text": "Built the company website and made motion graphics with Claude Code. Also edited video and produced AI-generated adverts for their clients.",
+    "tech": [
+      { "label": "claude code", "icon": "sparkle" },
+      "motion graphics",
+      "video editing"
+    ]
+  }
+]

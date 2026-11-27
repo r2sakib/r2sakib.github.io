@@ -230,37 +230,6 @@ h1 {
   font-weight: 500;
 }
 
-/* stats */
-.stats {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 150px), 1fr));
-  gap: 12px;
-  margin-top: calc(-1 * clamp(24px, 4vw, 48px));
-}
-
-.stat {
-  display: flex;
-  flex-direction: column;
-  gap: 2px;
-  padding: 16px 18px;
-  border: 1px solid var(--line);
-  background: var(--card);
-}
-
-.stat-value {
-  color: var(--accent);
-  font-family: var(--mono);
-  font-size: 28px;
-  font-weight: 700;
-  letter-spacing: -0.03em;
-}
-
-.stat-label {
-  color: var(--muted);
-  font-family: var(--mono);
-  font-size: 12px;
-}
-
 /* section scaffolding */
 .section {
   display: flex;
@@ -487,6 +456,13 @@ h1 {
   font-size: 12px;
 }
 
+.paper-status {
+  margin-top: auto;
+  color: var(--muted);
+  font-family: var(--mono);
+  font-size: 12px;
+}
+
 .paper h3 {
   font-size: 15px;
   font-weight: 700;
@@ -565,6 +541,21 @@ h1 {
 .info h3 {
   font-size: 16px;
   font-weight: 700;
+}
+
+.info-name a {
+  color: var(--accent);
+}
+
+.job-team {
+  color: var(--muted);
+  font-family: var(--mono);
+  font-size: 13px;
+  font-weight: 400;
+}
+
+.job p {
+  flex: 1;
 }
 
 .info p {

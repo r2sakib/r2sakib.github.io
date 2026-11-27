@@ -12,7 +12,8 @@ You never need to touch the HTML.
 
 | To change | Edit |
 | --- | --- |
-| Name, bio, status, links, stats, accent colour | `content/site.json` |
+| Name, bio, status, links, accent colour | `content/site.json` |
+| Work experience | `content/experience.json` |
 | Projects | `content/projects.json` |
 | Stack | `content/skills.json` |
 | Papers | `content/publications.json` |
@@ -45,14 +46,14 @@ Add this to `content/projects.json`:
 ```
 
 - `github` is optional. When it's there, a GitHub logo button appears beside the title.
-- Publications take an optional `link` instead, which turns the paper's title into a link.
+- Publications take an optional `link` instead, which turns the paper's title into a link, and an optional `status` (e.g. `"accepted · 1st author"`).
+- Experience entries take `dates`, `role`, `org`, `text`, and optional `link`, `team` and `tech`.
 - `"featured": true` gives the project the large card.
 - In `tech`, a plain string like `"flask"` is a tag with no icon.
-- Project numbers, the count beside each heading and the "projects built" stat all update by themselves.
+- Project numbers and the count beside each heading update by themselves.
 
 ### Other handy things
 
-- **Stats** in `site.json` take `"value"` for a number you type, or `"count"` for one the site works out (`projects`, `publications`, `honors` or `skills`).
 - **Links inside text:** write `[verify](https://example.com)`. This works in `bio` and in an honor's `detail`.
 - **Hiding a section:** set its file to `[]` and the section and its nav link disappear.
 - **Removing the photo:** delete the `photo` line from `site.json` to show your initials instead.

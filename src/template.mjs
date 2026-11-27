@@ -60,6 +60,32 @@ ${tech}
 </article>`;
 }
 
+function experienceCard(job, icon) {
+  const tech = (job.tech ?? [])
+    .map((tag) => (typeof tag === "string" ? { label: tag } : tag))
+    .map((tag) => `<span class="tag">${icon(tag.icon, 13)}${esc(tag.label)}</span>`)
+    .join("\n");
+  const org = job.link ? `<a href="${esc(job.link)}">${esc(job.org)}</a>` : esc(job.org);
+  return `
+<article class="info job">
+<div class="info-top">
+<span class="info-name"><span class="hash">@ </span>${org}</span>
+<span class="info-dates">${esc(job.dates)}</span>
+</div>
+<h3>${esc(job.role)}${job.team ? ` <span class="job-team">· ${esc(job.team)}</span>` : ""}</h3>
+<p>${esc(job.text)}</p>
+${tech ? `<div class="tags tags-divided">\n${tech}\n</div>` : ""}
+</article>`;
+}
+
+const experienceSection = (experience, icon) => `
+<section id="experience" class="section">
+${heading("experience", experience.length)}
+<div class="card-grid">
+${experience.map((job) => experienceCard(job, icon)).join("\n")}
+</div>
+</section>`;
+
 const projectsSection = (projects, icon) => `
 <section id="projects" class="section">
 ${heading("projects", projects.length)}
@@ -99,6 +125,7 @@ ${publications
 <span class="paper-date">${esc(paper.date)}</span>
 </div>
 <h3>${titled(paper)}</h3>
+${paper.status ? `<span class="paper-status">${esc(paper.status)}</span>` : ""}
 </article>`
   )
   .join("\n")}
@@ -139,7 +166,7 @@ ${volunteering ? card("volunteering", volunteering, `<p>${esc(volunteering.text)
 </section>`;
 }
 
-function hero(site, statLine, icon) {
+function hero(site, icon) {
   const photo = site.photo
     ? `<img class="photo" src="${esc(site.photo)}" alt="${esc(site.name)}" width="98" height="98">`
     : `<span class="initials" role="img" aria-label="${esc(site.name)}">${esc(site.initials)}</span>`;
@@ -160,20 +187,9 @@ function hero(site, statLine, icon) {
 <a class="button" href="${esc(site.github)}">${icon("github", 16)}github</a>
 <a class="button" href="${esc(site.linkedin)}">${icon("linkedin", 16)}linkedin</a>
 </div>
-</div>
-${statLine}`;
+</div>`;
 }
 
-function stats(site, counts) {
-  // A counted stat with nothing to count is hidden along with its section.
-  const items = (site.stats ?? [])
-    .filter((stat) => stat.count === undefined || counts[stat.count] > 0)
-    .map((stat) => {
-      const value = stat.count === undefined ? stat.value : counts[stat.count];
-      return `<div class="stat"><span class="stat-value">${esc(value)}</span><span class="stat-label">${esc(stat.label)}</span></div>`;
-    });
-  return items.length ? `<div class="stats">\n${items.join("\n")}\n</div>` : "";
-}
 
 const contactSection = (site, icon) => `
 <section id="contact" class="contact">
@@ -232,13 +248,14 @@ export const renderSitemap = (site) => `<?xml version="1.0" encoding="UTF-8"?>
 </urlset>
 `;
 
-export function renderPage(content, { icons, counts, year }) {
-  const { site, projects, skills, publications, honors, education } = content;
+export function renderPage(content, { icons, year }) {
+  const { site, experience, projects, skills, publications, honors, education } = content;
   const icon = iconRenderer(icons);
   const description = site.bio.replace(/\[([^\]]+)\]\([^)]+\)/g, "$1");
   const imageUrl = site.photo ? new URL(site.photo, site.url).href : null;
 
   const nav = [
+    ["#experience", "work", experience.length],
     ["#projects", "projects", projects.length],
     ["#skills", "stack", skills.length],
     ["#publications", "papers", publications.length],
@@ -280,7 +297,8 @@ ${nav}
 </div>
 
 <main>
-${hero(site, stats(site, counts), icon)}
+${hero(site, icon)}
+${experience.length ? experienceSection(experience, icon) : ""}
 ${projects.length ? projectsSection(projects, icon) : ""}
 ${skills.length ? skillsSection(skills, icon) : ""}
 ${publications.length ? publicationsSection(publications, icon) : ""}

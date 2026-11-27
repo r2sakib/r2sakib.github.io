@@ -42,10 +42,10 @@ function requireFields(entry, fields, where) {
 }
 
 function validate(content, icons) {
-  const { site, projects, skills, publications, honors, education } = content;
+  const { site, experience, projects, skills, publications, honors, education } = content;
 
   // Everything below assumes these are lists, so check that first.
-  for (const name of ["projects", "skills", "publications", "honors"]) {
+  for (const name of ["experience", "projects", "skills", "publications", "honors"]) {
     if (!Array.isArray(content[name])) problems.push(`content/${name}.json: should be a list starting with [ and ending with ]`);
   }
   if (problems.length > 0) return;
@@ -64,12 +64,13 @@ function validate(content, icons) {
   if (site?.photo && !existsSync(join(root, "public", site.photo))) {
     problems.push(`content/site.json: photo not found at public/${site.photo}`);
   }
-  for (const [i, stat] of (site?.stats ?? []).entries()) {
-    const where = `content/site.json stat ${i + 1}`;
-    requireFields(stat, ["label"], where);
-    if (stat.value === undefined && stat.count === undefined) problems.push(`${where}: needs "value" or "count"`);
-    if (stat.count !== undefined && !(stat.count in counts(content))) {
-      problems.push(`${where}: "count" must be one of ${Object.keys(counts(content)).join(", ")}`);
+  for (const [i, job] of experience.entries()) {
+    const where = `content/experience.json entry ${i + 1}${job?.org ? ` "${job.org}"` : ""}`;
+    requireFields(job, ["dates", "role", "org", "text"], where);
+    for (const tag of job?.tech ?? []) {
+      if (typeof tag === "string") continue;
+      requireFields(tag, ["label"], `${where} tech`);
+      checkIcon(tag?.icon, where);
     }
   }
 
@@ -109,15 +110,6 @@ function validate(content, icons) {
   if (education?.volunteering) requireFields(education.volunteering, ["dates", "title", "text"], 'content/education.json "volunteering"');
 }
 
-// What a stat can count with { "count": "projects" }.
-function counts({ projects, publications, honors, skills }) {
-  return {
-    projects: projects.length,
-    publications: publications.length,
-    honors: honors.length,
-    skills: skills.reduce((total, group) => total + (group.items?.length ?? 0), 0),
-  };
-}
 
 function stopIfProblems() {
   if (problems.length === 0) return;
@@ -128,7 +120,7 @@ function stopIfProblems() {
 }
 
 const content = Object.fromEntries(
-  ["site", "projects", "skills", "publications", "honors", "education"].map((name) => [name, readJson(name)])
+  ["site", "experience", "projects", "skills", "publications", "honors", "education"].map((name) => [name, readJson(name)])
 );
 stopIfProblems();
 
@@ -141,10 +133,10 @@ rmSync(dist, { recursive: true, force: true });
 mkdirSync(dist);
 cpSync(join(root, "public"), dist, { recursive: true });
 cpSync(join(root, "src/style.css"), join(dist, "style.css"));
-writeFileSync(join(dist, "index.html"), renderPage(content, { icons, counts: counts(content), year: new Date().getFullYear() }));
+writeFileSync(join(dist, "index.html"), renderPage(content, { icons, year: new Date().getFullYear() }));
 writeFileSync(join(dist, "404.html"), renderNotFound(content.site));
 writeFileSync(join(dist, "favicon.svg"), renderFavicon(content.site));
 writeFileSync(join(dist, "robots.txt"), renderRobots(content.site));
 writeFileSync(join(dist, "sitemap.xml"), renderSitemap(content.site));
 
-console.log(`Built dist/: ${content.projects.length} projects, ${content.publications.length} publications, ${content.honors.length} honors.`);
+console.log(`Built dist/: ${content.experience.length} jobs, ${content.projects.length} projects, ${content.publications.length} publications, ${content.honors.length} honors.`);
