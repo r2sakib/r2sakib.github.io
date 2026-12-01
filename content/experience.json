@@ -10,7 +10,7 @@
       { "label": "typescript", "icon": "typescript" },
       { "label": "next.js", "icon": "nextjs" },
       { "label": "azure", "icon": "cloud" },
-      { "label": "supabase", "icon": "database" }
+      { "label": "postgresql", "icon": "postgresql" }
     ],
     "featured": true,
     "badge": "live",

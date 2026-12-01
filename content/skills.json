@@ -20,6 +20,7 @@
       { "name": "Next.js", "icon": "nextjs" },
       { "name": "Node.js", "icon": "javascript" },
       { "name": "ASP.NET", "icon": "csharp" },
+      { "name": "Laravel", "icon": "php" },
       { "name": "React Native", "icon": "react" },
       { "name": "OpenGL", "icon": "layers" }
     ]
@@ -52,7 +53,8 @@
       { "name": "Ollama", "icon": "sparkle" },
       { "name": "Google Flow", "icon": "sparkle" },
       { "name": "ElevenLabs", "icon": "sparkle" },
-      { "name": "Agentic & spec-driven dev", "icon": "layers" }
+      { "name": "Agentic & spec-driven dev", "icon": "layers" },
+      { "name": "AI video & audio pipelines", "icon": "sparkle" }
     ]
   },
   {
@@ -67,8 +69,10 @@
   {
     "group": "tools & hardware",
     "items": [
+      { "name": "Linux", "icon": "terminal" },
       { "name": "Git", "icon": "git" },
       { "name": "GitHub", "icon": "github" },
+      { "name": "GitHub Actions", "icon": "github" },
       { "name": "Docker", "icon": "docker" },
       { "name": "LaTeX", "icon": "latex" },
       { "name": "draw.io", "icon": "drawio" },
@@ -80,6 +84,7 @@
   {
     "group": "engineering",
     "items": [
+      { "name": "CI/CD pipelines", "icon": "layers" },
       { "name": "Architecture & design patterns", "icon": "layers" },
       { "name": "SDLC", "icon": "layers" },
       { "name": "Software testing", "icon": "layers" }
